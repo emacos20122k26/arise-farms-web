@@ -1,0 +1,187 @@
+.admin-page {
+  min-height: 100vh;
+  padding: 2rem;
+  background: var(--light);
+  color: var(--ink);
+}
+
+.admin-header,
+.admin-header > div,
+.admin-list article {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-header {
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+}
+
+.admin-header h1,
+.admin-header p,
+.admin-header > div > a {
+  margin: 0.25rem 0;
+}
+
+.admin-header > div {
+  display: block;
+}
+
+.admin-network-link {
+  margin-left: auto;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  background: var(--primary-light);
+  color: white;
+  font-weight: 600;
+}
+
+.admin-login,
+.admin-form,
+.admin-category-form,
+.admin-list article,
+.admin-metrics article {
+  background: white;
+  border: 1px solid var(--gray-light);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.admin-login {
+  width: min(100%, 440px);
+  margin: 10vh auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.admin-login label,
+.admin-form label,
+.admin-category-form label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.admin-page input,
+.admin-page textarea,
+.admin-page select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem;
+  border: 1px solid var(--gray-light);
+  border-radius: 6px;
+  background: white;
+}
+
+.admin-page button {
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  background: var(--primary-dark);
+  color: white;
+  font-weight: 600;
+}
+
+.admin-page button:disabled {
+  opacity: 0.6;
+}
+
+.admin-metrics,
+.admin-section {
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+}
+
+.admin-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.admin-metrics article,
+.admin-list article > div {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.admin-metrics article span,
+.admin-list article span {
+  color: var(--gray-dark);
+  font-size: 0.85rem;
+}
+
+.admin-metrics article strong {
+  font-size: 1.4rem;
+}
+
+.admin-section h2 {
+  margin-bottom: 1rem;
+}
+
+.admin-product-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.8fr) minmax(0, 1.2fr);
+  gap: 1.5rem;
+}
+
+.admin-form,
+.admin-category-form {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+}
+
+.admin-category-form {
+  margin-top: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.admin-category-form h3,
+.admin-category-form button {
+  grid-column: 1 / -1;
+}
+
+.admin-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.admin-list article {
+  align-items: center;
+}
+
+.admin-list article > div {
+  overflow-wrap: anywhere;
+}
+
+.admin-list article label {
+  min-width: 100px;
+}
+
+.admin-error {
+  color: var(--danger);
+}
+
+.admin-notice {
+  color: var(--success);
+}
+
+.admin-home-link {
+  display: inline-block;
+}
+
+@media (max-width: 760px) {
+  .admin-page {
+    padding: 1rem;
+  }
+
+  .admin-product-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-list article,
+  .admin-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}

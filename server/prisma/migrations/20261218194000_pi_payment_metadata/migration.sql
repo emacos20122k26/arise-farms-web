@@ -1,0 +1,4 @@
+ALTER TABLE "Payment"
+  ADD COLUMN "payerUsername" TEXT,
+  ADD COLUMN "paymentMethod" TEXT NOT NULL DEFAULT 'PI',
+  ADD COLUMN "network" TEXT NOT NULL DEFAULT 'TESTNET';

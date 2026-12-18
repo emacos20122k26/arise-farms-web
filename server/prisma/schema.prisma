@@ -1,0 +1,200 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  PAID
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  PAYMENT_FAILED
+}
+
+enum PaymentStatus {
+  CREATED
+  APPROVED
+  COMPLETED
+  CANCELLED
+  FAILED
+}
+
+model User {
+  id            String      @id @default(cuid())
+  email         String?     @unique
+  passwordHash  String?
+  name          String
+  piUid         String?     @unique
+  role          UserRole    @default(CUSTOMER)
+  orders        Order[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model ProductCategory {
+  id        String    @id @default(cuid())
+  name      String    @unique
+  slug      String    @unique
+  products  Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Product {
+  id          String          @id @default(cuid())
+  name        String
+  slug        String          @unique
+  description String
+  price       Decimal         @db.Decimal(18, 7)
+  currency    String          @default("PI")
+  unit        String
+  stock       Int             @default(0)
+  isActive    Boolean         @default(true)
+  features    String[]        @default([])
+  categoryId  String
+  category    ProductCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images      ProductImage[]
+  orderItems  OrderItem[]
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+
+  @@index([categoryId, isActive])
+  @@index([isActive, name])
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  url       String
+  altText   String?
+  sortOrder Int      @default(0)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@index([productId, sortOrder])
+}
+
+model Order {
+  id                   String       @id @default(cuid())
+  reference            String       @unique @default(cuid())
+  status               OrderStatus  @default(PENDING_PAYMENT)
+  customerName         String
+  customerEmail        String
+  customerPhone        String
+  deliveryAddress      String
+  deliveryInstructions String?
+  subtotal             Decimal      @db.Decimal(18, 7)
+  deliveryFee          Decimal      @default(0) @db.Decimal(18, 7)
+  total                Decimal      @db.Decimal(18, 7)
+  currency             String       @default("PI")
+  userId               String?
+  user                 User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  items                OrderItem[]
+  payments             Payment[]
+  delivery             Delivery?
+  piUserUid            String?
+  createdAt            DateTime     @default(now())
+  updatedAt            DateTime     @updatedAt
+
+  @@index([status, createdAt])
+  @@index([customerEmail])
+  @@index([piUserUid, status])
+}
+
+model OrderItem {
+  id               String   @id @default(cuid())
+  orderId          String
+  order            Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId        String
+  product          Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
+  productName      String
+  quantity         Int
+  unit             String
+  unitPrice        Decimal  @db.Decimal(18, 7)
+  lineTotal        Decimal  @db.Decimal(18, 7)
+  createdAt        DateTime @default(now())
+
+  @@unique([orderId, productId])
+}
+
+model Payment {
+  id                 String        @id @default(cuid())
+  orderId            String
+  order              Order         @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  provider           String        @default("PI")
+  providerPaymentId  String?       @unique
+  transactionId      String?       @unique
+  payerUid           String?
+  payerUsername      String?
+  paymentMethod      String        @default("PI")
+  network            String        @default("TESTNET")
+  amount             Decimal       @db.Decimal(18, 7)
+  currency           String        @default("PI")
+  status             PaymentStatus @default(CREATED)
+  rawProviderData    Json?
+  events             PaymentEvent[]
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  @@index([orderId, status])
+}
+
+model PaymentEvent {
+  id         String   @id @default(cuid())
+  paymentId  String
+  payment    Payment  @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  type       String
+  payload    Json?
+  createdAt  DateTime @default(now())
+
+  @@index([paymentId, createdAt])
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model NewsletterSubscriber {
+  id                       String    @id @default(cuid())
+  email                    String    @unique
+  subscribedAt             DateTime?
+  unsubscribedAt           DateTime?
+  confirmationTokenHash    String?   @unique
+  confirmationExpiresAt    DateTime?
+  unsubscribeTokenHash     String?   @unique
+  createdAt                DateTime  @default(now())
+  updatedAt                DateTime  @updatedAt
+
+  @@index([subscribedAt, unsubscribedAt])
+}
+
+model Delivery {
+  id          String   @id @default(cuid())
+  orderId     String   @unique
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status      String   @default("PENDING")
+  scheduledAt DateTime?
+  deliveredAt DateTime?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

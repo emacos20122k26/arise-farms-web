@@ -1,0 +1,103 @@
+.network-access-content {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.network-status-grid,
+.network-url-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.network-status-grid > div,
+.network-url-card {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--gray-light);
+  border-radius: var(--radius-md);
+  background: #f8faf7;
+}
+
+.network-status-grid span,
+.network-url-card span,
+.network-details dt {
+  color: var(--gray-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.network-url-card code {
+  overflow-wrap: anywhere;
+}
+
+.network-url-card button,
+.network-hosting-actions button {
+  justify-self: start;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--primary-light);
+  color: var(--white);
+}
+
+.network-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.5rem;
+}
+
+.network-details div {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--gray-light);
+}
+
+.network-details dd {
+  margin: 0.25rem 0 0;
+}
+
+.network-clients ul {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  list-style: none;
+}
+
+.network-clients li {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.9rem;
+  border: 1px solid var(--gray-light);
+  border-radius: var(--radius-md);
+}
+
+.network-clients li span {
+  color: var(--gray-dark);
+  font-size: 0.9rem;
+}
+
+.network-access-warning,
+.network-access-error {
+  padding: 1rem;
+  border-left: 4px solid var(--gold);
+  border-radius: var(--radius-md);
+  background: rgba(217, 164, 65, 0.12);
+}
+
+.network-access-error {
+  border-left-color: var(--danger);
+  background: rgba(184, 75, 67, 0.08);
+}
+
+.network-hosting-note {
+  color: var(--gray-dark);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 576px) {
+  .network-status-grid,
+  .network-url-grid,
+  .network-details {
+    grid-template-columns: 1fr;
+  }
+}
